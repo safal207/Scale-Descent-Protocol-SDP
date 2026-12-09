@@ -32,8 +32,8 @@ fn main() -> anyhow::Result<()> {
 }
 
 fn inspect(file: PathBuf, json: bool) -> anyhow::Result<()> {
-    let content = fs::read_to_string(&file)
-        .with_context(|| format!("failed to read {}", file.display()))?;
+    let content =
+        fs::read_to_string(&file).with_context(|| format!("failed to read {}", file.display()))?;
     let run: DescentRun = serde_json::from_str(&content)
         .with_context(|| format!("failed to parse {}", file.display()))?;
 
@@ -57,7 +57,10 @@ fn inspect(file: PathBuf, json: bool) -> anyhow::Result<()> {
 
 fn causal_report(run: &DescentRun, result: &CollapseResult) -> anyhow::Result<Value> {
     ensure!(
-        matches!(run.task.required_scale, ScaleLevel::Micro | ScaleLevel::Pico),
+        matches!(
+            run.task.required_scale,
+            ScaleLevel::Micro | ScaleLevel::Pico
+        ),
         "causal report requires a Micro or Pico target"
     );
     ensure!(!run.task.task_id.trim().is_empty(), "empty task ID");

@@ -1,6 +1,6 @@
 use sdp_core::{
-    collapse_hypotheses, validate_decision_sequence, AgentContract, Decision, Evidence,
-    Hypothesis, Permission, ScaleLevel, SdpError,
+    collapse_hypotheses, validate_decision_sequence, AgentContract, Decision, Evidence, Hypothesis,
+    Permission, ScaleLevel, SdpError,
 };
 
 fn evidence(id: &str, confidence: f32) -> Evidence {
@@ -51,7 +51,10 @@ fn evidence_confidence_range() {
 
     let result = invalid.validate();
 
-    assert!(matches!(result, Err(SdpError::InvalidEvidenceConfidence(_))));
+    assert!(matches!(
+        result,
+        Err(SdpError::InvalidEvidenceConfidence(_))
+    ));
 }
 
 #[test]
