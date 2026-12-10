@@ -15,7 +15,10 @@ impl Hypothesis {
         let evidence_average = if self.evidence.is_empty() {
             0.0
         } else {
-            self.evidence.iter().map(|item| item.confidence).sum::<f32>()
+            self.evidence
+                .iter()
+                .map(|item| item.confidence)
+                .sum::<f32>()
                 / self.evidence.len() as f32
         };
 
